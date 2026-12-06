@@ -21,13 +21,29 @@ GROUP = "Country"
 EXCLUDE = ["Incidence", "Mortality", "Prevalence", "Treatment_Coverage_%"]
 
 
+FEATURES = ["Age_Group","Risk_Factors","Urban_Population","Health_Expenditure_%GDP","Tobacco_Use_%","Alcohol_Consumption_Liters","Physical_Activity_%","Obesity_%","Air_Quality_Index","UV_Radiation","Family_History_%","Genetic_Mutation_%","GDP_per_Capita","Life_Expectancy","Health_Infrastructure_Index","Education_Index","Population_Density"]
+
+
+def check_class_coverage(y, train, test):
+    labels = set(y)
+    if set(y.iloc[train]) != labels or set(y.iloc[test]) != labels:
+        raise ValueError("Every class must occur in both training and test partitions")
+
+
 def prepare(frame):
-    required = {TARGET, GROUP, "Age_Group", "Risk_Factors", *EXCLUDE}
+    if not frame.columns.is_unique:
+        raise ValueError("Duplicate column names")
+    required = {TARGET, GROUP, *FEATURES, *EXCLUDE}
     if not required.issubset(frame.columns):
         raise ValueError(f"Missing columns: {sorted(required - set(frame.columns))}")
     if frame[[TARGET, GROUP]].isna().any().any():
         raise ValueError("Missing target or country")
-    features = frame.drop(columns=[TARGET, GROUP, *EXCLUDE])
+    unexpected = set(frame.columns) - required
+    if unexpected:
+        raise ValueError(f"Unexpected columns: {sorted(unexpected)}")
+    if len(frame) == 0 or frame[TARGET].nunique() < 2 or frame[GROUP].nunique() < 2:
+        raise ValueError("Need observations from at least two classes and countries")
+    features = frame[FEATURES]
     return features, frame[TARGET], frame[GROUP]
 
 
@@ -52,6 +68,7 @@ def evaluate(frame):
     labels = sorted(y.unique())
     for mode in ("random", "country"):
         train, test = split_indices(y, groups, mode)
+        check_class_coverage(y, train, test)
         entry = {"train_rows": len(train), "test_rows": len(test),
                  "shared_countries": len(set(groups.iloc[train]) & set(groups.iloc[test])),
                  "models": {}}

@@ -13,7 +13,7 @@ from sklearn.metrics import accuracy_score, balanced_accuracy_score, f1_score
 from sklearn.model_selection import GroupShuffleSplit
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
-from classify import prepare
+from classify import prepare, check_class_coverage
 
 
 def repeated_country_checks(frame, seeds=(13, 42, 73, 101, 211)):
@@ -24,6 +24,7 @@ def repeated_country_checks(frame, seeds=(13, 42, 73, 101, 211)):
     for seed in seeds:
         train, test = next(GroupShuffleSplit(n_splits=1, test_size=.2, random_state=seed).split(x, y, groups))
         assert not set(groups.iloc[train]) & set(groups.iloc[test])
+        check_class_coverage(y, train, test)
         baseline = DummyClassifier(strategy="prior").fit(x.iloc[train], y.iloc[train])
         transform = ColumnTransformer([
             ("numeric", make_pipeline(SimpleImputer(strategy="median"), StandardScaler()), numeric),
