@@ -1,0 +1,28 @@
+name: Cancer classification
+on:
+  push:
+    branches: [main, portfolio/cancer-classification]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r requirements.txt
+      - run: python -m pytest -q
+      - run: python classify.py
+      - run: python sensitivity.py
+      - run: python visualise.py
+      - run: python visualise_sensitivity.py --check docs/country-sensitivity.svg
+      - uses: actions/upload-artifact@v4
+        with:
+          name: classification-results
+          path: results/
