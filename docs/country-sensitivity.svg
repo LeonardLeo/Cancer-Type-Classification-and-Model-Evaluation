@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="380" viewBox="0 0 860 380" role="img" aria-labelledby="title desc">
+<title id="title">Repeated country holdouts</title>
+<desc id="desc">Five logistic regression results and baseline accuracy near ten percent. Full zero to one hundred percent scale.</desc>
+<rect width="860" height="380" rx="12" fill="#f5f7fa"/>
+<g font-family="Arial,sans-serif" fill="#18324a">
+<text x="24" y="32" font-size="22" font-weight="700">Repeated country holdouts</text>
+<text x="24" y="55" font-size="14">Accuracy · 0–100% scale · 11 countries per test split</text>
+<rect x="24" y="70" width="12" height="12" fill="#8399ab"/><text x="42" y="81" font-size="13">Prior baseline</text><rect x="175" y="70" width="12" height="12" fill="#21647e"/><text x="193" y="81" font-size="13">Logistic regression</text>
+<text x="24" y="122" font-size="14">13</text>
+<rect x="85" y="103" width="570" height="12" rx="3" fill="#e0e6ec"/>
+<rect x="85" y="103" width="56.630" height="12" rx="3" fill="#8399ab"/>
+<rect x="85" y="119" width="570" height="12" rx="3" fill="#e0e6ec"/>
+<rect x="85" y="119" width="54.865" height="12" rx="3" fill="#21647e"/>
+<text x="675" y="114" font-size="13">9.94%</text>
+<text x="675" y="130" font-size="13">9.63%</text>
+<text x="24" y="166" font-size="14">42</text>
+<rect x="85" y="147" width="570" height="12" rx="3" fill="#e0e6ec"/>
+<rect x="85" y="147" width="56.118" height="12" rx="3" fill="#8399ab"/>
+<rect x="85" y="163" width="570" height="12" rx="3" fill="#e0e6ec"/>
+<rect x="85" y="163" width="57.510" height="12" rx="3" fill="#21647e"/>
+<text x="675" y="158" font-size="13">9.85%</text>
+<text x="675" y="174" font-size="13">10.09%</text>
+<text x="24" y="210" font-size="14">73</text>
+<rect x="85" y="191" width="570" height="12" rx="3" fill="#e0e6ec"/>
+<rect x="85" y="191" width="55.778" height="12" rx="3" fill="#8399ab"/>
+<rect x="85" y="207" width="570" height="12" rx="3" fill="#e0e6ec"/>
+<rect x="85" y="207" width="55.546" height="12" rx="3" fill="#21647e"/>
+<text x="675" y="202" font-size="13">9.79%</text>
+<text x="675" y="218" font-size="13">9.74%</text>
+<text x="24" y="254" font-size="14">101</text>
+<rect x="85" y="235" width="570" height="12" rx="3" fill="#e0e6ec"/>
+<rect x="85" y="235" width="57.306" height="12" rx="3" fill="#8399ab"/>
+<rect x="85" y="251" width="570" height="12" rx="3" fill="#e0e6ec"/>
+<rect x="85" y="251" width="57.438" height="12" rx="3" fill="#21647e"/>
+<text x="675" y="246" font-size="13">10.05%</text>
+<text x="675" y="262" font-size="13">10.08%</text>
+<text x="24" y="298" font-size="14">211</text>
+<rect x="85" y="279" width="570" height="12" rx="3" fill="#e0e6ec"/>
+<rect x="85" y="279" width="56.714" height="12" rx="3" fill="#8399ab"/>
+<rect x="85" y="295" width="570" height="12" rx="3" fill="#e0e6ec"/>
+<rect x="85" y="295" width="56.303" height="12" rx="3" fill="#21647e"/>
+<text x="675" y="290" font-size="13">9.95%</text>
+<text x="675" y="306" font-size="13">9.88%</text>
+<text x="85" y="334" font-size="12">0%</text><text x="655" y="334" font-size="12" text-anchor="end">100%</text>
+<text x="24" y="361" font-size="12">Source: full-data country sensitivity experiment, fixed seeds 13, 42, 73, 101, 211.</text>
+</g></svg>

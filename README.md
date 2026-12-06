@@ -35,11 +35,25 @@ The complete CSV contains 160,000 records across 51 recorded country names and t
 
 The country-held-out experiment uses 125,608 training rows and 34,392 test rows, with no countries shared across the two partitions. The trained models perform close to the ten-class baseline in both experiments. The macro F1 improvement over the prior baseline reflects predictions across multiple classes; it does not establish useful predictive accuracy.
 
-A separate sensitivity script repeats the country split using five fixed seeds. This tests whether the observed accuracy difference is sensitive to the choice of held-out countries, without treating overlapping repetitions as independent experiments.
+### Repeated country holdouts
+
+Each of five splits holds out 11 countries. The logistic model's accuracy varies from 9.63% to 10.09%.
+
+| Seed | Prior baseline | Logistic regression | Difference (percentage points) |
+| ---: | ---: | ---: | ---: |
+| 13 | 9.94% | 9.63% | -0.310 |
+| 42 | 9.85% | 10.09% | +0.244 |
+| 73 | 9.79% | 9.74% | -0.041 |
+| 101 | 10.05% | 10.08% | +0.023 |
+| 211 | 9.95% | 9.88% | -0.072 |
+
+The mean difference is -0.031 percentage points. Logistic regression beats the prior baseline in two of five splits, with very small differences in either direction. The available predictors do not demonstrate reliable improvement over this baseline. Overlapping repetitions are not independent experiments; the observed range is not a confidence interval.
+
+![Observed classification accuracies on five held-out-country splits](docs/country-sensitivity.svg)
 
 ```bash
 python sensitivity.py
 python visualise.py
 ```
 
-The full-data results are available in the [classification workflow](https://github.com/LeonardLeo/Cancer-Type-Classification-and-Model-Evaluation/actions/runs/47654785338). The results do not establish a clinically useful classification model, and the CSV's provenance remains unverified.
+The full-data results are available in the [classification workflow](https://github.com/LeonardLeo/Cancer-Type-Classification-and-Model-Evaluation/actions/runs/47664302707). The results do not establish a clinically useful classification model, and the CSV's provenance remains unverified.
