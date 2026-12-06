@@ -21,6 +21,7 @@ jobs:
       - run: python classify.py
       - run: python sensitivity.py
       - run: python visualise.py
+      - run: python visualise_sensitivity.py --check docs/country-sensitivity.svg
       - uses: actions/upload-artifact@v4
         with:
           name: classification-results

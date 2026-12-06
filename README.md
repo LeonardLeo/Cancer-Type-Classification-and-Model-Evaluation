@@ -54,6 +54,7 @@ The mean difference is -0.031 percentage points. Logistic regression beats the p
 ```bash
 python sensitivity.py
 python visualise.py
+python visualise_sensitivity.py --check docs/country-sensitivity.svg
 ```
 
-The full-data results are available in the [classification workflow](https://github.com/LeonardLeo/Cancer-Type-Classification-and-Model-Evaluation/actions/runs/47664302707). The results do not establish a clinically useful classification model, and the CSV's provenance remains unverified.
+The workflow regenerates the published sensitivity chart and checks it against the checked-in SVG. The full-data results are available in the [classification workflow](https://github.com/LeonardLeo/Cancer-Type-Classification-and-Model-Evaluation/actions/runs/47664302707). The results do not establish a clinically useful classification model, and the CSV's provenance remains unverified.
