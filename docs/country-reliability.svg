@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 570" role="img" aria-labelledby="title desc">
+<title id="title">Accuracy differences in eleven held-out countries</title>
+<desc id="desc">Logistic regression minus prior baseline accuracy in percentage points; values range from minus 1.18 in Mexico to plus 1.55 in Sudan.</desc>
+<rect width="900" height="570" rx="6" fill="#f6f3ec"/>
+<g font-family="Arial,sans-serif" fill="#24252b">
+<text x="32" y="37" font-size="12" font-weight="700" letter-spacing="2">MODEL EVIDENCE / COUNTRY HOLDOUT</text>
+<text x="32" y="72" font-family="Georgia,serif" font-size="29" font-weight="bold">Small gains, inconsistent across countries</text>
+<text x="32" y="100" font-size="14">Logistic accuracy minus prior baseline (percentage points) | 34,392 test records</text>
+<rect x="32" y="119" width="836" height="385" fill="#fffdf8" stroke="#d8d2c5"/>
+<line x1="240" x2="240" y1="138" y2="468" stroke="#e1dcd2" stroke-width="1"/><text x="240" y="488" text-anchor="middle" font-size="12">-2</text>
+<line x1="370" x2="370" y1="138" y2="468" stroke="#e1dcd2" stroke-width="1"/><text x="370" y="488" text-anchor="middle" font-size="12">-1</text>
+<line x1="500" x2="500" y1="138" y2="468" stroke="#24252b" stroke-width="1.5"/><text x="500" y="488" text-anchor="middle" font-size="12">0</text>
+<line x1="630" x2="630" y1="138" y2="468" stroke="#e1dcd2" stroke-width="1"/><text x="630" y="488" text-anchor="middle" font-size="12">+1</text>
+<line x1="760" x2="760" y1="138" y2="468" stroke="#e1dcd2" stroke-width="1"/><text x="760" y="488" text-anchor="middle" font-size="12">+2</text>
+<text x="48" y="158" font-size="14">Sudan</text><rect x="500.00" y="145" width="201.07" height="16" rx="2" fill="#465f83"/><text x="850" y="158" font-size="13" text-anchor="end">+1.55 pp</text>
+<text x="48" y="187" font-size="14">Philippines</text><rect x="500.00" y="174" width="198.85" height="16" rx="2" fill="#465f83"/><text x="850" y="187" font-size="13" text-anchor="end">+1.53 pp</text>
+<text x="48" y="216" font-size="14">Ethiopia</text><rect x="500.00" y="203" width="70.81" height="16" rx="2" fill="#465f83"/><text x="850" y="216" font-size="13" text-anchor="end">+0.54 pp</text>
+<text x="48" y="245" font-size="14">Uganda</text><rect x="500.00" y="232" width="55.16" height="16" rx="2" fill="#465f83"/><text x="850" y="245" font-size="13" text-anchor="end">+0.42 pp</text>
+<text x="48" y="274" font-size="14">United States</text><rect x="500.00" y="261" width="46.56" height="16" rx="2" fill="#465f83"/><text x="850" y="274" font-size="13" text-anchor="end">+0.36 pp</text>
+<text x="48" y="303" font-size="14">Peru</text><rect x="500.00" y="290" width="28.63" height="16" rx="2" fill="#465f83"/><text x="850" y="303" font-size="13" text-anchor="end">+0.22 pp</text>
+<text x="48" y="332" font-size="14">France</text><rect x="500.00" y="319" width="16.72" height="16" rx="2" fill="#465f83"/><text x="850" y="332" font-size="13" text-anchor="end">+0.13 pp</text>
+<text x="48" y="361" font-size="14">Indonesia</text><rect x="500.00" y="348" width="4.15" height="16" rx="2" fill="#465f83"/><text x="850" y="361" font-size="13" text-anchor="end">+0.03 pp</text>
+<text x="48" y="390" font-size="14">Australia</text><rect x="475.29" y="377" width="24.71" height="16" rx="2" fill="#a36543"/><text x="850" y="390" font-size="13" text-anchor="end">-0.19 pp</text>
+<text x="48" y="419" font-size="14">Pakistan</text><rect x="402.95" y="406" width="97.05" height="16" rx="2" fill="#a36543"/><text x="850" y="419" font-size="13" text-anchor="end">-0.75 pp</text>
+<text x="48" y="448" font-size="14">Mexico</text><rect x="346.00" y="435" width="154.00" height="16" rx="2" fill="#a36543"/><text x="850" y="448" font-size="13" text-anchor="end">-1.18 pp</text>
+<text x="32" y="529" font-size="13">Fixed held-out split, seed 42. Country-level differences are descriptive.</text>
+<text x="32" y="550" font-size="12">Source: reliability workflow 47969683964; full supplied CSV, SHA-256 c6467d79d5fd…</text>
+</g></svg>
