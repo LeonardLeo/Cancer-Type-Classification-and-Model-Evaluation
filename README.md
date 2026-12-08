@@ -71,3 +71,16 @@ python reliability_report.py
 ```
 
 Open `results/reliability.html` in a browser. The report is generated locally from aggregate evaluation results and does not require a server or external scripts.
+
+On the fixed 34,392-record holdout, logistic regression is slightly more accurate than the prior baseline but its log loss and Brier score are worse.
+
+| Model | Accuracy | Log loss | Brier score | Calibration error |
+| --- | ---: | ---: | ---: | ---: |
+| Prior baseline | 9.85% | 2.3026 | 0.9000 | 0.29% |
+| Logistic regression | 10.09% | 2.3035 | 0.9002 | 0.65% |
+
+At a confidence threshold of 12%, logistic regression retains just two predictions; neither is correct. At 15%, neither model retains any predictions. These results do not establish a useful confidence-based classification rule.
+
+![Accuracy difference between logistic regression and the prior baseline in eleven held-out countries](docs/country-reliability.svg)
+
+The figure and probability scores use the full-data [reliability workflow](https://github.com/LeonardLeo/Cancer-Type-Classification-and-Model-Evaluation/actions/runs/47969683964).
