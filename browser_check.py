@@ -21,7 +21,7 @@ def check():
                 assert button.get_attribute("aria-pressed") == "true"
                 assert page.locator("#panel h2").is_visible()
                 assert page.locator("#panel tbody tr").count() > 0
-                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), (label, view, page.evaluate("document.documentElement.scrollWidth"))
                 if view == "countries":
                     before = page.locator("#country-table tbody").inner_text()
                     page.select_option("#order", "difference")
@@ -38,6 +38,8 @@ def check():
                     page.select_option("#model", "logistic")
                     assert page.locator("#matrix tbody").inner_text() != prior
                 page.screenshot(path=str(screenshots / f"{label}-{view}.png"), full_page=True)
+                if label == "desktop":
+                    page.screenshot(path=str(screenshots / f"{label}-{view}.jpg"), type="jpeg", quality=80, full_page=True)
             assert not errors, errors
             page.close()
         browser.close()
