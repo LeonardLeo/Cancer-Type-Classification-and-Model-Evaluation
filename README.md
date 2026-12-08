@@ -10,6 +10,21 @@ How well can a model distinguish ten recorded cancer types when it encounters co
 
 The interactive report examines the fixed country holdout through four views: probability quality, confidence and coverage, country errors and confusion counts. It runs locally in a browser, without external scripts or a server.
 
+Download [the interactive HTML report](docs/model-evidence.html) and open it in a browser, or generate it from the source using the instructions below.
+
+![Probability quality report](docs/screenshots/desktop-calibration.jpg)
+
+<details>
+<summary>Confidence thresholds, country comparison and confusion matrix</summary>
+
+![Confidence thresholds and coverage](docs/screenshots/desktop-coverage.jpg)
+
+![Country error comparison](docs/screenshots/desktop-countries.jpg)
+
+![Confusion matrix with diagonal highlights](docs/screenshots/desktop-confusion.jpg)
+
+</details>
+
 ![Accuracy differences by held-out country](docs/country-reliability.svg)
 
 ### How the models were evaluated

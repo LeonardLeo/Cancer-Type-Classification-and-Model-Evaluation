@@ -24,16 +24,6 @@ jobs:
       - run: python reliability_report.py
       - run: python -m playwright install --with-deps chromium
       - run: python browser_check.py
-      - name: Export aggregate report screenshots for repository review
-        run: |
-          python - <<'PY'
-          import base64
-          from pathlib import Path
-          for path in sorted(Path("results/screenshots").glob("desktop-*.jpg")):
-              data = base64.b64encode(path.read_bytes()).decode("ascii")
-              for i in range(0, len(data), 4096):
-                  print(f"SCREENSHOT {path.name} {i//4096:04d} {data[i:i+4096]}")
-          PY
       - uses: actions/upload-artifact@v4
         with:
           name: model-reliability-evidence
