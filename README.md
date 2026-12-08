@@ -1,45 +1,52 @@
 # Cancer Type Classification and Model Evaluation
 
-The dataset contains cancer-type labels alongside country, age group, recorded risk factors and population-level measures. This project examines how well classification models can distinguish the recorded cancer types and whether performance changes when entire countries are left out of training.
+How well can a model distinguish ten recorded cancer types when it encounters countries that were absent from training? The results from this dataset are close to chance, even with nonlinear models. I compared the accuracy and probability estimates against a simple class-prior baseline to see whether the available features offer any reliable improvement.
 
-There is no date or future-outcome column in the supplied CSV. The task is therefore classification of existing labels, not a forecast of future cancer incidence.
+| Records | Countries | Cancer-type labels |
+| ---: | ---: | ---: |
+| 160,000 | 51 | 10 |
 
-## Experimental design
+## Model evidence
 
-The majority-class baseline, logistic regression and histogram gradient boosting are compared using a stratified random split and a separate country-held-out split. Country identifiers and incidence, mortality, prevalence and treatment coverage are excluded from the predictors. Those variables may encode information that would not be available before diagnosis. Excluding them does not establish that the remaining features are clinically appropriate.
+The interactive report examines the fixed country holdout through four views: probability quality, confidence and coverage, country errors and confusion counts. It runs locally in a browser, without external scripts or a server.
 
-The feature schema is explicit: unexpected columns are rejected rather than silently becoming predictors. Every evaluated partition must contain all ten labels. Preprocessing is fitted on the training data only. Accuracy, balanced accuracy, macro F1 and confusion matrices are recorded for each model and split.
+Download [the interactive HTML report](docs/model-evidence.html) and open it in a browser, or generate it from the source using the instructions below.
 
-## Running the analysis
+![Probability quality report](docs/screenshots/desktop-calibration.jpg)
 
-```bash
-python -m pip install -r requirements.txt
-python -m pytest -q
-python classify.py
-```
+<details>
+<summary>Confidence thresholds, country comparison and confusion matrix</summary>
 
-The script reads `Datasets/global_cancer_predictions.csv` and writes `results/classification.json`. The data source, collection method and licence have not been established. The results should not be treated as evidence of clinical utility or individual cancer risk.
+![Confidence thresholds and coverage](docs/screenshots/desktop-coverage.jpg)
 
-## Results on the supplied dataset
+![Country error comparison](docs/screenshots/desktop-countries.jpg)
 
-The complete CSV contains 160,000 records across 51 recorded country names and ten nearly balanced cancer-type labels. There are no exact duplicate rows.
+![Confusion matrix with diagonal highlights](docs/screenshots/desktop-confusion.jpg)
+
+</details>
+
+![Accuracy differences by held-out country](docs/country-reliability.svg)
+
+### How the models were evaluated
+
+Logistic regression and histogram gradient boosting are compared with a majority-class baseline using both a stratified random split and a country-held-out split. The second experiment contains 125,608 training records and 34,392 test records from 11 unseen countries.
+
+Country identifiers, incidence, mortality, prevalence and treatment coverage are excluded from the features. The last four fields may encode information available only after identification of disease. Preprocessing is fitted on training data alone; unexpected fields are rejected, and every partition must contain every class.
 
 | Split | Model | Accuracy | Balanced accuracy | Macro F1 |
 | --- | --- | ---: | ---: | ---: |
 | Random | Prior baseline | 10.11% | 10.00% | 0.0184 |
 | Random | Logistic regression | 10.34% | 10.31% | 0.1006 |
 | Random | Histogram gradient boosting | 10.14% | 10.11% | 0.0928 |
-| Country-held-out | Prior baseline | 9.85% | 10.00% | 0.0179 |
-| Country-held-out | Logistic regression | 10.09% | 10.09% | 0.0976 |
-| Country-held-out | Histogram gradient boosting | 9.82% | 9.79% | 0.0931 |
+| Country holdout | Prior baseline | 9.85% | 10.00% | 0.0179 |
+| Country holdout | Logistic regression | 10.09% | 10.09% | 0.0976 |
+| Country holdout | Histogram gradient boosting | 9.82% | 9.79% | 0.0931 |
 
-The country-held-out experiment uses 125,608 training rows and 34,392 test rows, with no countries shared across the two partitions. The trained models perform close to the ten-class baseline in both experiments. The macro F1 improvement over the prior baseline reflects predictions across multiple classes; it does not establish useful predictive accuracy.
+### Does performance hold across different countries?
 
-### Repeated country holdouts
+Five repetitions each exclude 11 countries. Logistic regression exceeds the baseline in only two splits, with a mean difference of -0.031 percentage points.
 
-Each of five splits holds out 11 countries. The logistic model's accuracy varies from 9.63% to 10.09%.
-
-| Seed | Prior baseline | Logistic regression | Difference (percentage points) |
+| Seed | Prior baseline | Logistic regression | Difference (pp) |
 | ---: | ---: | ---: | ---: |
 | 13 | 9.94% | 9.63% | -0.310 |
 | 42 | 9.85% | 10.09% | +0.244 |
@@ -47,14 +54,34 @@ Each of five splits holds out 11 countries. The logistic model's accuracy varies
 | 101 | 10.05% | 10.08% | +0.023 |
 | 211 | 9.95% | 9.88% | -0.072 |
 
-The mean difference is -0.031 percentage points. Logistic regression beats the prior baseline in two of five splits, with very small differences in either direction. The available predictors do not demonstrate reliable improvement over this baseline. Overlapping repetitions are not independent experiments; the observed range is not a confidence interval.
+The country partitions overlap across repetitions, so these differences are descriptive rather than independent estimates or confidence intervals.
 
-![Observed classification accuracies on five held-out-country splits](docs/country-sensitivity.svg)
+### Are the probabilities any better?
+
+On the fixed country holdout, logistic regression has slightly higher accuracy but worse log loss, Brier score and top-label calibration error than the baseline.
+
+| Model | Accuracy | Log loss | Brier score | Calibration error |
+| --- | ---: | ---: | ---: | ---: |
+| Prior baseline | 9.85% | 2.3026 | 0.9000 | 0.29% |
+| Logistic regression | 10.09% | 2.3035 | 0.9002 | 0.65% |
+
+At 12% confidence, logistic regression retains only two predictions; neither is correct. At 15%, both models retain none. The features do not demonstrate useful discrimination or a reliable confidence-based classification rule.
+
+## Run locally
+
+With Python 3.11:
 
 ```bash
+python -m pip install -r requirements.txt
+python -m pytest -q
+python classify.py
 python sensitivity.py
-python visualise.py
-python visualise_sensitivity.py --check docs/country-sensitivity.svg
+python reliability.py
+python reliability_report.py
 ```
 
-The workflow regenerates the published sensitivity chart and checks it against the checked-in SVG. The full-data results are available in the [classification workflow](https://github.com/LeonardLeo/Cancer-Type-Classification-and-Model-Evaluation/actions/runs/47664302707). The results do not establish a clinically useful classification model, and the CSV's provenance remains unverified.
+Open `results/reliability.html` in a browser. The JSON reports contain the underlying evaluation results. The GitHub Actions workflows run the analytical tests and generate the browser report and screenshots.
+
+## Dataset and scope
+
+The supplied file, `Datasets/global_cancer_predictions.csv`, contains country names, age groups, recorded risk factors and population-level measures. Its collection method, origin and licence remain unverified. There are no exact duplicate rows and no date or future-outcome field. This is a study of recorded labels, not individual risk estimation, diagnosis or forecasting.

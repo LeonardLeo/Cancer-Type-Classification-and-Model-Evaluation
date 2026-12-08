@@ -1,0 +1,473 @@
+{
+  "labels": [
+    "Brain",
+    "Breast",
+    "Colorectal",
+    "Leukemia",
+    "Lung",
+    "Lymphoma",
+    "Neuroblastoma",
+    "Prostate",
+    "Skin",
+    "Wilms"
+  ],
+  "train_rows": 125608,
+  "test_rows": 34392,
+  "test_countries": 11,
+  "models": {
+    "prior": {
+      "accuracy": 0.09845312863456618,
+      "log_loss": 2.302614612623992,
+      "brier": 0.900005899255365,
+      "ece": 0.0028700354951070733,
+      "calibration": [
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 34392,
+          "confidence": 0.10132316412967325,
+          "accuracy": 0.09845312863456618
+        }
+      ],
+      "selective": [
+        {
+          "threshold": 0.1,
+          "count": 34392,
+          "coverage": 1,
+          "accuracy": 0.09845312863456618
+        },
+        {
+          "threshold": 0.12,
+          "count": 0,
+          "coverage": 0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.15,
+          "count": 0,
+          "coverage": 0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.2,
+          "count": 0,
+          "coverage": 0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.3,
+          "count": 0,
+          "coverage": 0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.5,
+          "count": 0,
+          "coverage": 0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.7,
+          "count": 0,
+          "coverage": 0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.9,
+          "count": 0,
+          "coverage": 0,
+          "accuracy": null
+        }
+      ],
+      "confusion": [
+        [
+          0,
+          3361,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3386,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3511,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3446,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3471,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3403,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3484,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3493,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3377,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          3460,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ]
+      ]
+    },
+    "logistic": {
+      "accuracy": 0.1008955571063038,
+      "log_loss": 2.303512432260436,
+      "brier": 0.9001850175748565,
+      "ece": 0.006452349200503693,
+      "calibration": [
+        {
+          "lower": 0.1,
+          "upper": 0.2,
+          "count": 34392,
+          "confidence": 0.10734790630680749,
+          "accuracy": 0.1008955571063038
+        }
+      ],
+      "selective": [
+        {
+          "threshold": 0.1,
+          "count": 34392,
+          "coverage": 1,
+          "accuracy": 0.1008955571063038
+        },
+        {
+          "threshold": 0.12,
+          "count": 2,
+          "coverage": 0.000058153058850895555,
+          "accuracy": 0
+        },
+        {
+          "threshold": 0.15,
+          "count": 0,
+          "coverage": 0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.2,
+          "count": 0,
+          "coverage": 0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.3,
+          "count": 0,
+          "coverage": 0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.5,
+          "count": 0,
+          "coverage": 0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.7,
+          "count": 0,
+          "coverage": 0,
+          "accuracy": null
+        },
+        {
+          "threshold": 0.9,
+          "count": 0,
+          "coverage": 0,
+          "accuracy": null
+        }
+      ],
+      "confusion": [
+        [
+          289,
+          512,
+          392,
+          412,
+          215,
+          221,
+          538,
+          210,
+          362,
+          210
+        ],
+        [
+          307,
+          539,
+          398,
+          441,
+          190,
+          170,
+          534,
+          227,
+          344,
+          236
+        ],
+        [
+          308,
+          551,
+          371,
+          469,
+          202,
+          231,
+          564,
+          224,
+          340,
+          251
+        ],
+        [
+          316,
+          530,
+          405,
+          428,
+          198,
+          218,
+          564,
+          238,
+          318,
+          231
+        ],
+        [
+          312,
+          552,
+          446,
+          421,
+          195,
+          201,
+          529,
+          226,
+          337,
+          252
+        ],
+        [
+          296,
+          543,
+          385,
+          446,
+          194,
+          205,
+          566,
+          223,
+          317,
+          228
+        ],
+        [
+          302,
+          545,
+          437,
+          391,
+          193,
+          201,
+          585,
+          231,
+          356,
+          243
+        ],
+        [
+          309,
+          521,
+          400,
+          431,
+          190,
+          223,
+          583,
+          248,
+          360,
+          228
+        ],
+        [
+          299,
+          537,
+          374,
+          422,
+          185,
+          204,
+          570,
+          211,
+          362,
+          213
+        ],
+        [
+          310,
+          502,
+          398,
+          448,
+          179,
+          227,
+          556,
+          256,
+          336,
+          248
+        ]
+      ]
+    }
+  },
+  "countries": [
+    {
+      "country": "Australia",
+      "count": 3157,
+      "prior": 0.09882800126702566,
+      "logistic": 0.09692746278112131,
+      "difference": -0.0019005384859043517
+    },
+    {
+      "country": "Ethiopia",
+      "count": 3121,
+      "prior": 0.099967958987504,
+      "logistic": 0.10541493111182314,
+      "difference": 0.005446972124319133
+    },
+    {
+      "country": "France",
+      "count": 3110,
+      "prior": 0.09742765273311897,
+      "logistic": 0.09871382636655948,
+      "difference": 0.00128617363344051
+    },
+    {
+      "country": "Indonesia",
+      "count": 3131,
+      "prior": 0.09964867454487385,
+      "logistic": 0.09996806132226126,
+      "difference": 0.0003193867773874093
+    },
+    {
+      "country": "Mexico",
+      "count": 3039,
+      "prior": 0.10694307337940112,
+      "logistic": 0.09509707140506746,
+      "difference": -0.011846001974333664
+    },
+    {
+      "country": "Pakistan",
+      "count": 3215,
+      "prior": 0.10108864696734059,
+      "logistic": 0.09362363919129083,
+      "difference": -0.007465007776049762
+    },
+    {
+      "country": "Peru",
+      "count": 3178,
+      "prior": 0.09723096286972939,
+      "logistic": 0.09943360604153556,
+      "difference": 0.0022026431718061706
+    },
+    {
+      "country": "Philippines",
+      "count": 3138,
+      "prior": 0.0940089228808158,
+      "logistic": 0.10930528999362651,
+      "difference": 0.01529636711281071
+    },
+    {
+      "country": "Sudan",
+      "count": 3168,
+      "prior": 0.09027777777777778,
+      "logistic": 0.10574494949494949,
+      "difference": 0.015467171717171713
+    },
+    {
+      "country": "Uganda",
+      "count": 3064,
+      "prior": 0.09856396866840732,
+      "logistic": 0.10280678851174935,
+      "difference": 0.00424281984334203
+    },
+    {
+      "country": "United States",
+      "count": 3071,
+      "prior": 0.09931618365353305,
+      "logistic": 0.10289807880169326,
+      "difference": 0.003581895148160208
+    }
+  ],
+  "source_sha256": "c6467d79d5fd2931d7fff69d7d0b724065669585d4ec08b7e975655d3aa3a6b6"
+}
