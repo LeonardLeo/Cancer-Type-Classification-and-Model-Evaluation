@@ -58,3 +58,16 @@ python visualise_sensitivity.py --check docs/country-sensitivity.svg
 ```
 
 The workflow regenerates the published sensitivity chart and checks it against the checked-in SVG. The full-data results are available in the [classification workflow](https://github.com/LeonardLeo/Cancer-Type-Classification-and-Model-Evaluation/actions/runs/47664302707). The results do not establish a clinically useful classification model, and the CSV's provenance remains unverified.
+
+## Probability quality and error analysis
+
+Accuracy alone cannot show whether the model's assigned probabilities are useful. The reliability analysis compares logistic regression with the training-set class prior on the same fixed country holdout. It records multiclass log loss, Brier score, top-label calibration error, coverage at eight confidence thresholds and accuracy by held-out country.
+
+The report provides four views: probability quality, confidence and coverage, country errors and confusion counts. Country results can be sorted by sample size or the difference in accuracy against the baseline. The confusion matrix can be switched between the two models. All figures are calculated from held-out observations; no threshold is chosen as a clinical decision rule.
+
+```bash
+python reliability.py
+python reliability_report.py
+```
+
+Open `results/reliability.html` in a browser. The report is generated locally from aggregate evaluation results and does not require a server or external scripts.
